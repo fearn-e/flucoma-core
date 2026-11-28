@@ -161,6 +161,11 @@ public:
     if (!datasetClientPtr) return Error(NoDataSet);
     auto srcDataSet = datasetClientPtr->getDataSet();
     if (srcDataSet.size() == 0) return Error(EmptyDataSet);
+    if (mAlgorithm.size() == 0)
+    {
+      mAlgorithm = srcDataSet;
+      return OK();
+    }
     if (srcDataSet.pointSize() != mAlgorithm.pointSize())
       return Error(WrongPointSize);
     auto       ids = srcDataSet.getIds();
@@ -228,6 +233,9 @@ public:
     destPtr->setLabelSet(getIdsLabelSet(false));
     return OK();
   }
+
+  MessageResult<double> containsId(string id) const
+  { return mAlgorithm.contains(id) ? 1 : 0; }
 
   MessageResult<FluidTensor<rt::string, 1>> kNearest(InputBufferPtr data,
                                                      index nNeighbours) const
@@ -324,6 +332,7 @@ public:
         makeMessage("fromBuffer", &DataSetClient::fromBuffer),
         makeMessage("toBuffer", &DataSetClient::toBuffer),
         makeMessage("getIds", &DataSetClient::getIds),
+        makeMessage("containsId", &DataSetClient::containsId),
         makeMessage("kNearestDist", &DataSetClient::kNearestDist),
         makeMessage("kNearest", &DataSetClient::kNearest));
   }
