@@ -37,7 +37,10 @@ include(FlucomaClients.cmake)
 include(FetchContent)
 set(HISS_PATH "" CACHE PATH "The path to a HISSTools_Library folder. Will pull from github if not set")
 set(EIGEN_PATH "" CACHE PATH "The path to an Eigen installation (>=3.3.5). Will pull from github if not set")
-set(SPECTRA_PATH "" CACHE PATH "The path to aa Spectra installation. Will pull from github if not set")
+set(SPECTRA_PATH "" CACHE PATH "The path to a Spectra installation. Will pull from github if not set")
+#set(JSON_PATH "" CACHE PATH "The path to a JSON installation. Will pull from github if not set")
+set(MEMORY_PATH "" CACHE PATH "The path to a foonathan memory installation. Will pull from github if not set")
+set(FMT_PATH "" CACHE PATH "The path to an FMT installation. Will pull from github if not set")
 IF(APPLE)
   find_library(ACCELERATE Accelerate)
   IF (NOT ACCELERATE)
@@ -118,6 +121,14 @@ endif()
 
 if(JSON_PATH)
   get_filename_component(FETCHCONTENT_SOURCE_DIR_JSON ${JSON_PATH} ABSOLUTE)  
+endif()
+
+if(MEMORY_PATH) #if spectra path is set, this will stop it downloading
+  get_filename_component(FETCHCONTENT_SOURCE_DIR_MEMORY ${MEMORY_PATH} ABSOLUTE)
+endif()
+
+if(FMT_PATH) #if spectra path is set, this will stop it downloading
+  get_filename_component(FETCHCONTENT_SOURCE_DIR_FMT ${FMT_PATH} ABSOLUTE)
 endif()
 
 FetchContent_MakeAvailable(HISSTools Eigen Spectra json Memory fmt)
